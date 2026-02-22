@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRide - Covoiturage Écologique</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Chart.js for Admin Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">EcoRide 🌿</div>
+            <div class="nav-links">
+                <a href="index.html">Accueil</a>
+                <a href="#search">Covoiturages</a>
+                <a href="#" id="navLogin">Connexion</a>
+                <a href="#" id="navProfile" style="display:none;">Mon Espace</a>
+                <a href="#" id="navEmployee" style="display:none;">Espace Employé</a>
+                <a href="#" id="navAdmin" style="display:none;">Administration</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Voyagez moins cher, voyagez vert.</h1>
+            <p>La plateforme de covoiturage qui préserve votre budget et la planète.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Presentation Section (US 1) -->
+        <section id="presentation" class="presentation-section">
+            <h2>Qui sommes-nous ?</h2>
+            <p>EcoRide est une startup française engagée pour l'environnement. Nous connectons les conducteurs et les passagers pour réduire l'empreinte carbone de chaque trajet.</p>
+            <div class="presentation-images">
+                <img src="https://placehold.co/250x150/27ae60/ffffff?text=Nature" alt="Nature">
+                <img src="https://placehold.co/250x150/2ecc71/ffffff?text=Covoiturage" alt="Covoiturage">
+                <img src="https://placehold.co/250x150/34495e/ffffff?text=Economie" alt="Economie">
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section id="search" class="search-section">
+            <h2>Trouver un trajet</h2>
+            <div class="search-bar">
+                <input type="text" id="searchStart" placeholder="Départ (ex: Paris)">
+                <input type="text" id="searchEnd" placeholder="Arrivée (ex: Lyon)">
+                <input type="date" id="searchDate">
+                <button id="searchBtn">Rechercher</button>
+            </div>
+        </section>
+        
+        <!-- Filters Section (US 4) -->
+        <section id="filters" class="filters-section" style="display: none;">
+            <div class="filters-container">
+                <label class="filter-checkbox"><input type="checkbox" id="filterEco"> 🌿 Écologique uniquement</label>
+                <input type="number" id="filterPrice" placeholder="Prix max (€)">
+                <input type="number" id="filterDuration" placeholder="Durée max (min)">
+                <input type="number" id="filterRating" placeholder="Note min (0-5)" step="0.5">
+            </div>
+        </section>
+
+        <!-- Rides List -->
+        <div id="ridesList" class="rides-grid">
+            <!-- Rides will be injected here -->
+        </div>
+
+        <!-- Publish Section -->
+        <section id="publish" class="publish-section">
+            <h2>Proposer un trajet</h2>
+            <form id="publishForm">
+                <div class="form-group">
+                    <input type="text" id="driverName" placeholder="Votre nom" required>
+                    <input type="text" id="driverPhoto" placeholder="URL Photo (optionnel)">
+                </div>
+                <div class="form-group">
+                    <input type="number" id="driverRating" placeholder="Note (0-5)" step="0.1" max="5">
+                    <input type="number" id="ridePrice" placeholder="Prix (€)" required>
+                    <input type="number" id="rideSeats" placeholder="Places dispo" required>
+                </div>
+                <div class="form-group">
+                    <select id="rideVehicle" required style="flex:1; padding:12px; border:1px solid #ddd; border-radius:6px;">
+                        <option value="">Sélectionner un véhicule</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="rideStart" placeholder="Ville de départ" required>
+                    <input type="text" id="rideEnd" placeholder="Ville d'arrivée" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="carBrand" placeholder="Marque voiture (ex: Tesla)">
+                    <input type="text" id="carModel" placeholder="Modèle voiture (ex: Model 3)">
+                </div>
+                <div class="form-group">
+                    <label>Départ: <input type="time" id="rideDepTime" required></label>
+                    <label>Arrivée: <input type="time" id="rideArrTime" required></label>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="text" id="driverPrefs" placeholder="Préférences (ex: Non fumeur, Musique...)">
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="isElectric"> <label for="isElectric">Voyage Écologique (Voiture Électrique)</label>
+                </div>
+                <div class="form-group">
+                    <input type="date" id="rideDate" required>
+                    <p style="font-size: 0.9rem; color: #666; align-self: center;">Commission: 2 crédits</p>
+                    <button type="submit" class="btn-submit">Publier le trajet</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Profile Section (US 8) -->
+        <section id="profile" class="profile-section" style="display: none;">
+            <h2>Mon Espace Utilisateur</h2>
+            <div class="profile-header">
+                <p>Bonjour, <strong id="profileName">User</strong> !</p>
+                <p>Crédits : <span id="profileCredits" class="credits-badge">0</span></p>
+                <button id="logoutBtn" class="btn-nav" style="background: #e74c3c;">Déconnexion</button>
+            </div>
+
+            <div class="role-selection">
+                <h3>Mon Rôle</h3>
+                <label><input type="radio" name="role" value="passenger" checked> Passager</label>
+                <label><input type="radio" name="role" value="driver"> Chauffeur</label>
+            </div>
+
+            <div id="driverForm" style="display: none; margin-top: 20px;">
+                <h3>Ajouter un véhicule (Obligatoire pour Chauffeur)</h3>
+                <form id="vehicleForm">
+                    <div class="form-group">
+                        <input type="text" id="vBrand" placeholder="Marque" required>
+                        <input type="text" id="vModel" placeholder="Modèle" required>
+                        <input type="text" id="vColor" placeholder="Couleur" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="vPlate" placeholder="Immatriculation" required>
+                        <input type="date" id="vDate" placeholder="Date 1ère immat." required>
+                        <input type="number" id="vSeats" placeholder="Nb Places" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="vPrefs" placeholder="Préférences (Fumeur, Animaux...)" required>
+                        <button type="submit" class="btn-submit">Enregistrer Véhicule</button>
+                    </div>
+                </form>
+                <div id="vehicleList" style="margin-top: 10px;"></div>
+            </div>
+
+            <!-- US 10: History -->
+            <div id="historySection" style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+                <h3>Historique des trajets</h3>
+                <div id="historyList" class="rides-grid"></div>
+            </div>
+        </section>
+
+        <!-- US 12: Employee Space -->
+        <section id="employeeSpace" class="profile-section" style="display: none;">
+            <h2>Espace Employé</h2>
+            <button id="logoutBtnEmp" class="btn-nav" style="background: #e74c3c; margin-bottom: 20px;">Déconnexion</button>
+            
+            <div class="dashboard-card">
+                <h3>Avis à valider</h3>
+                <div id="reviewList"></div>
+            </div>
+
+            <div class="dashboard-card" style="margin-top: 20px;">
+                <h3>Signalements / Incidents</h3>
+                <div id="incidentList"></div>
+            </div>
+        </section>
+
+        <!-- US 13: Admin Space -->
+        <section id="adminSpace" class="profile-section" style="display: none;">
+            <h2>Espace Administrateur</h2>
+            <button id="logoutBtnAdmin" class="btn-nav" style="background: #e74c3c; margin-bottom: 20px;">Déconnexion</button>
+
+            <div class="dashboard-card">
+                <h3>Statistiques de la Plateforme</h3>
+                <p>Total Crédits Gagnés : <strong id="totalCreditsDisplay" style="color: #27ae60; font-size: 1.2rem;">0</strong></p>
+                <canvas id="ridesChart" width="400" height="200"></canvas>
+            </div>
+
+            <div class="dashboard-card" style="margin-top: 20px;">
+                <h3>Gestion des Employés</h3>
+                <form id="createEmployeeForm" class="form-group">
+                    <input type="text" id="empPseudo" placeholder="Pseudo" required>
+                    <input type="email" id="empEmail" placeholder="Email" required>
+                    <input type="password" id="empPass" placeholder="Mot de passe" required>
+                    <button type="submit" class="btn-submit">Créer Employé</button>
+                </form>
+            </div>
+
+            <div class="dashboard-card" style="margin-top: 20px;">
+                <h3>Gestion des Utilisateurs</h3>
+                <div id="userList"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <p>Contact : <a href="mailto:contact@ecoride.fr">contact@ecoride.fr</a></p>
+        <p><a href="mentions.html">Mentions Légales</a></p>
+        <p>&copy; 2023 EcoRide. Ensemble pour une mobilité durable.</p>
+    </footer>
+
+    <!-- Ride Detail Modal (US 5) -->
+    <div id="rideModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Auth Modal (US 7) -->
+    <div id="authModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close-auth">&times;</span>
+            <div class="auth-tabs">
+                <button id="tabLogin" class="active">Connexion</button>
+                <button id="tabRegister">Créer un compte</button>
+            </div>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email" required style="width:100%; margin-bottom:10px;">
+                <input type="password" id="loginPass" placeholder="Mot de passe" required style="width:100%; margin-bottom:10px;">
+                <button type="submit" class="btn-submit">Se connecter</button>
+            </form>
+            <form id="registerForm" style="display:none;">
+                <input type="text" id="regPseudo" placeholder="Pseudo" required style="width:100%; margin-bottom:10px;">
+                <input type="email" id="regEmail" placeholder="Email" required style="width:100%; margin-bottom:10px;">
+                <input type="password" id="regPass" placeholder="Mot de passe (min 6 chars)" required style="width:100%; margin-bottom:10px;">
+                <button type="submit" class="btn-submit">S'inscrire (20 crédits offerts)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dynamic Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
